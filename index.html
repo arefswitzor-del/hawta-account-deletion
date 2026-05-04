@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hawta - Supprimer mon compte</title>
+    <title>SMT - Account Deletion</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: #121212;
@@ -14,28 +19,81 @@
             min-height: 100vh;
         }
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             background-color: #1e1e1e;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
-        h1 { color: #ffc107; margin-top: 0; }
-        h2 { color: #ffc107; margin-top: 25px; font-size: 18px; }
+        .app-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .app-icon span {
+            font-size: 60px;
+        }
+        h1 { 
+            color: #ffc107; 
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .lang-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .lang-btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .lang-btn.active {
+            background-color: #ffc107;
+            color: #000;
+            font-weight: bold;
+        }
+        .lang-btn:hover {
+            background-color: #555;
+        }
+        .content {
+            display: none;
+        }
+        .content.active {
+            display: block;
+        }
         .steps {
             background-color: #2a2a2a;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin: 20px 0;
+        }
+        h2 { 
+            color: #ffc107; 
+            margin-bottom: 15px;
+            font-size: 18px;
         }
         .email {
             background-color: #333;
-            padding: 10px;
+            padding: 12px;
             border-radius: 8px;
             font-family: monospace;
             font-size: 16px;
             text-align: center;
+            margin: 15px 0;
         }
         .warning {
             background-color: #ffaa001a;
@@ -44,21 +102,23 @@
             border-radius: 8px;
             color: #ffaa00;
             font-weight: bold;
+            margin: 20px 0;
         }
-        button {
+        button.contact-btn {
             background-color: #ffc107;
             color: #000;
             border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padding: 14px 25px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 16px;
             font-weight: bold;
-            margin-top: 20px;
             width: 100%;
+            transition: transform 0.2s;
         }
-        button:hover {
+        button.contact-btn:hover {
             background-color: #e0a800;
+            transform: scale(1.02);
         }
         footer {
             margin-top: 30px;
@@ -68,63 +128,232 @@
             border-top: 1px solid #333;
             padding-top: 20px;
         }
-        .app-icon {
-            text-align: center;
-            margin-bottom: 20px;
+        ol, ul {
+            padding-left: 20px;
+            margin: 10px 0;
         }
-        .app-icon span {
-            font-size: 50px;
+        li {
+            margin: 8px 0;
+        }
+        .brand {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffc107;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="app-icon">
-            <span>🛒</span>
+            <span>📱</span>
         </div>
-        <h1>Supprimer mon compte Hawta</h1>
-        <p>Conformément aux règles de Google Play, vous pouvez demander la suppression définitive de votre compte et de toutes vos données associées.</p>
-        
-        <div class="steps">
-            <h2>📱 Méthode 1 : Depuis l'application (recommandé)</h2>
-            <ol>
-                <li>Ouvrez l'application <strong>Hawta</strong></li>
-                <li>Allez dans l'onglet <strong>"Profil"</strong> (👤 en bas à droite)</li>
-                <li>Connectez-vous à votre compte</li>
-                <li>Descendez tout en bas</li>
-                <li>Cliquez sur <strong>"Supprimer mon compte"</strong></li>
-                <li>Confirmez votre mot de passe</li>
-                <li>✅ Votre compte est supprimé immédiatement</li>
-            </ol>
+        <div class="brand">SMT</div>
+        <h1>Social Market Tracker</h1>
+        <div class="subtitle">Account Deletion Request</div>
+
+        <!-- Language Selector -->
+        <div class="lang-selector">
+            <button class="lang-btn active" onclick="switchLanguage('en')">English</button>
+            <button class="lang-btn" onclick="switchLanguage('fr')">Français</button>
+            <button class="lang-btn" onclick="switchLanguage('es')">Español</button>
+            <button class="lang-btn" onclick="switchLanguage('ar')">العربية</button>
         </div>
 
-        <div class="steps">
-            <h2>📧 Méthode 2 : Par email</h2>
-            <p>Envoyez un email à :</p>
-            <div class="email">admin.hawta@gmail.com</div>
-            <p><strong>Objet :</strong> SUPPRESSION COMPTE HAWTA</p>
-            <p><strong>Contenu :</strong></p>
-            <ul>
-                <li>Votre adresse email associée au compte</li>
-                <li>Votre nom d'utilisateur</li>
-                <li>La mention "Je souhaite supprimer définitivement mon compte"</li>
-            </ul>
-            <p>⏱️ Délai de traitement : 48 heures maximum</p>
+        <!-- English Content -->
+        <div id="content-en" class="content active">
+            <p>In accordance with Google Play policies, you can request permanent deletion of your account and all associated data.</p>
+            
+            <div class="steps">
+                <h2>📱 Method 1: From the app (Recommended)</h2>
+                <ol>
+                    <li>Open the <strong>SMT</strong> application</li>
+                    <li>Go to the <strong>"Profile"</strong> tab (👤 bottom right)</li>
+                    <li>Log in to your account</li>
+                    <li>Scroll to the bottom</li>
+                    <li>Click on <strong>"Delete my account"</strong></li>
+                    <li>Confirm your password</li>
+                    <li>✅ Your account is deleted immediately</li>
+                </ol>
+            </div>
+
+            <div class="steps">
+                <h2>📧 Method 2: By email</h2>
+                <p>Send an email to:</p>
+                <div class="email">admin.hawta@gmail.com</div>
+                <p><strong>Subject:</strong> DELETE SMT ACCOUNT</p>
+                <p><strong>Content:</strong></p>
+                <ul>
+                    <li>Your email address associated with the account</li>
+                    <li>Your username</li>
+                    <li>The statement "I wish to permanently delete my account"</li>
+                </ul>
+                <p>⏱️ Processing time: Maximum 48 hours</p>
+            </div>
+
+            <div class="warning">
+                ⚠️ <strong>Warning:</strong> This action is irreversible. All your data (ads, favorites, history) will be permanently deleted.
+            </div>
+
+            <button class="contact-btn" onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=DELETE%20SMT%20ACCOUNT&body=Hello,%20I%20wish%20to%20permanently%20delete%20my%20account%20associated%20with%20the%20email:'">
+                📧 Contact Support
+            </button>
         </div>
 
-        <div class="warning">
-            ⚠️ <strong>Attention :</strong> Cette action est irréversible. Toutes vos données (annonces, favoris, historique) seront supprimées définitivement.
+        <!-- French Content -->
+        <div id="content-fr" class="content">
+            <p>Conformément aux règles de Google Play, vous pouvez demander la suppression définitive de votre compte et de toutes vos données associées.</p>
+            
+            <div class="steps">
+                <h2>📱 Méthode 1 : Depuis l'application (Recommandé)</h2>
+                <ol>
+                    <li>Ouvrez l'application <strong>SMT</strong></li>
+                    <li>Allez dans l'onglet <strong>"Profil"</strong> (👤 en bas à droite)</li>
+                    <li>Connectez-vous à votre compte</li>
+                    <li>Descendez tout en bas</li>
+                    <li>Cliquez sur <strong>"Supprimer mon compte"</strong></li>
+                    <li>Confirmez votre mot de passe</li>
+                    <li>✅ Votre compte est supprimé immédiatement</li>
+                </ol>
+            </div>
+
+            <div class="steps">
+                <h2>📧 Méthode 2 : Par email</h2>
+                <p>Envoyez un email à :</p>
+                <div class="email">admin.hawta@gmail.com</div>
+                <p><strong>Objet :</strong> SUPPRESSION COMPTE SMT</p>
+                <p><strong>Contenu :</strong></p>
+                <ul>
+                    <li>Votre adresse email associée au compte</li>
+                    <li>Votre nom d'utilisateur</li>
+                    <li>La mention "Je souhaite supprimer définitivement mon compte"</li>
+                </ul>
+                <p>⏱️ Délai de traitement : 48 heures maximum</p>
+            </div>
+
+            <div class="warning">
+                ⚠️ <strong>Attention :</strong> Cette action est irréversible. Toutes vos données (annonces, favoris, historique) seront supprimées définitivement.
+            </div>
+
+            <button class="contact-btn" onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=SUPPRESSION%20COMPTE%20SMT&body=Bonjour,%20je%20souhaite%20supprimer%20définitivement%20mon%20compte%20associé%20à%20l\'email:'">
+                📧 Contacter le support
+            </button>
         </div>
 
-        <button onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=SUPPRESSION%20COMPTE%20HAWTA&body=Bonjour,%20je%20souhaite%20supprimer%20définitivement%20mon%20compte%20associé%20à%20l\'email%20:'">
-            📧 Contacter le support
-        </button>
+        <!-- Spanish Content -->
+        <div id="content-es" class="content">
+            <p>De acuerdo con las políticas de Google Play, puede solicitar la eliminación permanente de su cuenta y todos los datos asociados.</p>
+            
+            <div class="steps">
+                <h2>📱 Método 1: Desde la aplicación (Recomendado)</h2>
+                <ol>
+                    <li>Abra la aplicación <strong>SMT</strong></li>
+                    <li>Vaya a la pestaña <strong>"Perfil"</strong> (👤 abajo a la derecha)</li>
+                    <li>Inicie sesión en su cuenta</li>
+                    <li>Desplácese hasta abajo</li>
+                    <li>Haga clic en <strong>"Eliminar mi cuenta"</strong></li>
+                    <li>Confirme su contraseña</li>
+                    <li>✅ Su cuenta se elimina inmediatamente</li>
+                </ol>
+            </div>
+
+            <div class="steps">
+                <h2>📧 Método 2: Por correo electrónico</h2>
+                <p>Envíe un correo a:</p>
+                <div class="email">admin.hawta@gmail.com</div>
+                <p><strong>Asunto:</strong> ELIMINAR CUENTA SMT</p>
+                <p><strong>Contenido:</strong></p>
+                <ul>
+                    <li>Su dirección de correo asociada a la cuenta</li>
+                    <li>Su nombre de usuario</li>
+                    <li>La declaración "Deseo eliminar permanentemente mi cuenta"</li>
+                </ul>
+                <p>⏱️ Tiempo de procesamiento: Máximo 48 horas</p>
+            </div>
+
+            <div class="warning">
+                ⚠️ <strong>Advertencia:</strong> Esta acción es irreversible. Todos sus datos (anuncios, favoritos, historial) serán eliminados permanentemente.
+            </div>
+
+            <button class="contact-btn" onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=ELIMINAR%20CUENTA%20SMT&body=Hola,%20deseo%20eliminar%20permanentemente%20mi%20cuenta%20asociada%20al%20correo:'">
+                📧 Contactar soporte
+            </button>
+        </div>
+
+        <!-- Arabic Content -->
+        <div id="content-ar" class="content" dir="rtl">
+            <p>وفقًا لسياسات Google Play، يمكنك طلب الحذف الدائم لحسابك وجميع البيانات المرتبطة به.</p>
+            
+            <div class="steps">
+                <h2>📱 الطريقة الأولى: من التطبيق (موصى به)</h2>
+                <ol>
+                    <li>افتح تطبيق <strong>SMT</strong></li>
+                    <li>انتقل إلى علامة التبويب <strong>"الملف الشخصي"</strong> (👤 أسفل اليمين)</li>
+                    <li>قم بتسجيل الدخول إلى حسابك</li>
+                    <li>انتقل إلى الأسفل</li>
+                    <li>انقر على <strong>"حذف حسابي"</strong></li>
+                    <li>قم بتأكيد كلمة المرور الخاصة بك</li>
+                    <li>✅ يتم حذف حسابك فوراً</li>
+                </ol>
+            </div>
+
+            <div class="steps">
+                <h2>📧 الطريقة الثانية: عبر البريد الإلكتروني</h2>
+                <p>أرسل بريداً إلكترونياً إلى:</p>
+                <div class="email">admin.hawta@gmail.com</div>
+                <p><strong>الموضوع:</strong> حذف حساب SMT</p>
+                <p><strong>المحتوى:</strong></p>
+                <ul>
+                    <li>بريدك الإلكتروني المرتبط بالحساب</li>
+                    <li>اسم المستخدم الخاص بك</li>
+                    <li>عبارة "أرغب في حذف حسابي بشكل دائم"</li>
+                </ul>
+                <p>⏱️ مدة المعالجة: 48 ساعة كحد أقصى</p>
+            </div>
+
+            <div class="warning">
+                ⚠️ <strong>تحذير:</strong> هذا الإجراء لا رجعة فيه. سيتم حذف جميع بياناتك (الإعلانات، المفضلة، السجل) بشكل دائم.
+            </div>
+
+            <button class="contact-btn" onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=حذف%20حساب%20SMT&body=مرحباً،%20أرغب%20في%20حذف%20حسابي%20بشكل%20دائم%20المرتبط%20بالبريد%20الإلكتروني:'">
+                📧 اتصل بالدعم
+            </button>
+        </div>
 
         <footer>
-            <p>Hawta - Application de petites annonces</p>
-            <p>© 2026 Hawta. Tous droits réservés.</p>
-            <p>Dernière mise à jour : 4 mai 2026</p>
+            <p>SMT : Social Market Tracker</p>
+            <p>© 2026 SMT. All rights reserved.</p>
+            <p>Last updated: May 4, 2026</p>
         </footer>
     </div>
+
+    <script>
+        function switchLanguage(lang) {
+            // Hide all content
+            document.getElementById('content-en').classList.remove('active');
+            document.getElementById('content-fr').classList.remove('active');
+            document.getElementById('content-es').classList.remove('active');
+            document.getElementById('content-ar').classList.remove('active');
+            
+            // Show selected language
+            document.getElementById('content-' + lang).classList.add('active');
+            
+            // Update active button style
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Change page direction for Arabic
+            if (lang === 'ar') {
+                document.body.style.direction = 'rtl';
+                document.querySelector('.container').style.direction = 'rtl';
+            } else {
+                document.body.style.direction = 'ltr';
+                document.querySelector('.container').style.direction = 'ltr';
+            }
+        }
+    </script>
 </body>
 </html>
