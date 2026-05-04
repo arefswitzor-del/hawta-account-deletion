@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hawta - Supprimer mon compte</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        h1 { color: #ffc107; margin-top: 0; }
+        h2 { color: #ffc107; margin-top: 25px; font-size: 18px; }
+        .steps {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .email {
+            background-color: #333;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            text-align: center;
+        }
+        .warning {
+            background-color: #ffaa001a;
+            border-left: 4px solid #ffaa00;
+            padding: 15px;
+            border-radius: 8px;
+            color: #ffaa00;
+            font-weight: bold;
+        }
+        button {
+            background-color: #ffc107;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #e0a800;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+        .app-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .app-icon span {
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-icon">
+            <span>🛒</span>
+        </div>
+        <h1>Supprimer mon compte Hawta</h1>
+        <p>Conformément aux règles de Google Play, vous pouvez demander la suppression définitive de votre compte et de toutes vos données associées.</p>
+        
+        <div class="steps">
+            <h2>📱 Méthode 1 : Depuis l'application (recommandé)</h2>
+            <ol>
+                <li>Ouvrez l'application <strong>Hawta</strong></li>
+                <li>Allez dans l'onglet <strong>"Profil"</strong> (👤 en bas à droite)</li>
+                <li>Connectez-vous à votre compte</li>
+                <li>Descendez tout en bas</li>
+                <li>Cliquez sur <strong>"Supprimer mon compte"</strong></li>
+                <li>Confirmez votre mot de passe</li>
+                <li>✅ Votre compte est supprimé immédiatement</li>
+            </ol>
+        </div>
+
+        <div class="steps">
+            <h2>📧 Méthode 2 : Par email</h2>
+            <p>Envoyez un email à :</p>
+            <div class="email">admin.hawta@gmail.com</div>
+            <p><strong>Objet :</strong> SUPPRESSION COMPTE HAWTA</p>
+            <p><strong>Contenu :</strong></p>
+            <ul>
+                <li>Votre adresse email associée au compte</li>
+                <li>Votre nom d'utilisateur</li>
+                <li>La mention "Je souhaite supprimer définitivement mon compte"</li>
+            </ul>
+            <p>⏱️ Délai de traitement : 48 heures maximum</p>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Attention :</strong> Cette action est irréversible. Toutes vos données (annonces, favoris, historique) seront supprimées définitivement.
+        </div>
+
+        <button onclick="window.location.href='mailto:admin.hawta@gmail.com?subject=SUPPRESSION%20COMPTE%20HAWTA&body=Bonjour,%20je%20souhaite%20supprimer%20définitivement%20mon%20compte%20associé%20à%20l\'email%20:'">
+            📧 Contacter le support
+        </button>
+
+        <footer>
+            <p>Hawta - Application de petites annonces</p>
+            <p>© 2026 Hawta. Tous droits réservés.</p>
+            <p>Dernière mise à jour : 4 mai 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
